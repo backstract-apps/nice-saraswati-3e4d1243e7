@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: nice-saraswati-3e4d1243e7-scaler
+  namespace: apps-prod
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /ap-northeast-1-backstractelb-99c041-coll-26c09e7e94f84a4d8d2926b60506f6aa/ # e.g. /infallible-naveen-... nice-saraswati-3e4d1243e7/
+  scaleTargetRef:
+    name: nice-saraswati-3e4d1243e7-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: nice-saraswati-3e4d1243e7-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
